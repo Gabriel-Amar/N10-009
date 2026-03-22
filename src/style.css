@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-surface-50 text-surface-900 transition-colors duration-300;
+  }
+
+  .dark body {
+    @apply bg-surface-950 text-surface-100;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-300 rounded-full;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    @apply bg-surface-700;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 bg-brand-600 text-white font-semibold rounded-xl
+           hover:bg-brand-700 active:scale-[0.97] transition-all duration-150
+           shadow-lg shadow-brand-600/20 hover:shadow-brand-600/30
+           focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .dark .btn-primary {
+    @apply focus:ring-offset-surface-900;
+  }
+  .btn-secondary {
+    @apply px-5 py-2.5 bg-surface-200 text-surface-700 font-medium rounded-xl
+           hover:bg-surface-300 active:scale-[0.97] transition-all duration-150
+           focus:outline-none focus:ring-2 focus:ring-surface-400 focus:ring-offset-2;
+  }
+  .dark .btn-secondary {
+    @apply bg-surface-800 text-surface-200 hover:bg-surface-700 focus:ring-offset-surface-900;
+  }
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-surface-100;
+  }
+  .dark .card {
+    @apply bg-surface-900 border-surface-800 shadow-none;
+  }
+  .option-btn {
+    @apply w-full text-left px-4 py-3.5 rounded-xl border-2 border-surface-200
+           font-medium transition-all duration-150 min-h-[52px]
+           hover:border-brand-300 hover:bg-brand-50
+           active:scale-[0.98] focus:outline-none;
+  }
+  .dark .option-btn {
+    @apply border-surface-700 hover:border-brand-500 hover:bg-brand-950;
+  }
+  .option-btn.selected {
+    @apply border-brand-500 bg-brand-50 text-brand-700;
+  }
+  .dark .option-btn.selected {
+    @apply border-brand-400 bg-brand-950 text-brand-300;
+  }
+  .option-btn.correct {
+    @apply border-emerald-500 bg-emerald-50 text-emerald-700;
+  }
+  .dark .option-btn.correct {
+    @apply border-emerald-400 bg-emerald-950 text-emerald-300;
+  }
+  .option-btn.incorrect {
+    @apply border-rose-500 bg-rose-50 text-rose-700;
+  }
+  .dark .option-btn.incorrect {
+    @apply border-rose-400 bg-rose-950 text-rose-300;
+  }
+  .toggle-track {
+    @apply relative w-11 h-6 bg-surface-300 rounded-full cursor-pointer transition-colors duration-200;
+  }
+  .toggle-track.active {
+    @apply bg-brand-600;
+  }
+  .toggle-thumb {
+    @apply absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform duration-200;
+  }
+  .toggle-track.active .toggle-thumb {
+    @apply translate-x-5;
+  }
+  .dark .toggle-track {
+    @apply bg-surface-700;
+  }
+  .badge {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold;
+  }
+  .badge-amber {
+    @apply bg-amber-100 text-amber-800;
+  }
+  .dark .badge-amber {
+    @apply bg-amber-900/40 text-amber-300;
+  }
+  .badge-brand {
+    @apply bg-brand-100 text-brand-800;
+  }
+  .dark .badge-brand {
+    @apply bg-brand-900/40 text-brand-300;
+  }
+  .badge-emerald {
+    @apply bg-emerald-100 text-emerald-800;
+  }
+  .dark .badge-emerald {
+    @apply bg-emerald-900/40 text-emerald-300;
+  }
+  .badge-rose {
+    @apply bg-rose-100 text-rose-800;
+  }
+  .dark .badge-rose {
+    @apply bg-rose-900/40 text-rose-300;
+  }
+
+  .glass {
+    @apply bg-white/80 backdrop-blur-lg border border-white/20;
+  }
+  .dark .glass {
+    @apply bg-surface-900/80 border-surface-800/50;
+  }
+
+  .lightbox-overlay {
+    @apply fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4 cursor-zoom-out;
+  }
+  .lightbox-overlay img {
+    @apply max-w-full max-h-full object-contain rounded-lg;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
